@@ -1,0 +1,24 @@
+# settings.toml - non-secret defaults
+
+[topics]
+# Uniswap V2 Pair Sync(uint112,uint112)
+sync_topic_univ2 = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+
+[defaults]
+# History window (number of blocks)
+history_window = 2
+
+# Fixed slippage baseline per order (Uniswap 0.5%)
+s_uni = 0.005
+
+# Attacker's two-leg base cost (in victim input-side token human units)
+attacker_2b_in = 8.0
+
+# Victim's gas cost per swap (same unit as above)
+victim_gas_per_swap_in = 2.0
+
+# Dynamic split related
+max_chunks = 20
+tol = "1e-6"
+coarse_steps = 400
+refine_steps = 60

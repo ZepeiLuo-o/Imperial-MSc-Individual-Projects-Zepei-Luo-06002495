@@ -1,0 +1,116 @@
+# Each entry in `pairs` describes a single liquidity pool that
+# the algorithm will monitor and interact with. All items share
+# this schema:
+#
+# name           : Human-readable identifier for the pool.
+#                  Typically "<TOKEN0>-<TOKEN1>-<DEX>" (e.g., "USDC-WETH-UNI-V2").
+#
+# chain_id       : The blockchain network ID where the pool lives.
+#                  (1 = Ethereum mainnet, 137 = Polygon, etc.)
+#
+# dex            : Short identifier of the DEX integration or adapter
+#                  (e.g., `uniswap_v2`, `curve`, `sushiswap`).
+#
+# invariant      : Pricing invariant used by the pool:
+#                    - `cpmm`      : Constant product AMM (Uniswap V2/SushiSwap)
+#                    - `stableswap`: Curve-style stable pool invariant
+#                  This determines how reserves are used to calculate prices.
+#
+# address        : On-chain smart contract address of the pool.
+#
+# token0 / token1: Metadata for the two tokens traded in the pool.
+#   symbol       : Token ticker (e.g., "USDC").
+#   address      : ERC-20 contract address on-chain.
+#   decimals     : Decimal precision for the token (matches ERC-20 `decimals()`).
+#
+# fee_rate_bps   : Liquidity provider fee rate in basis points.
+#                  Example: 30 = 0.30% fee, 4 = 0.04% fee.
+#
+# --- Parameters for Dynamic Slippage Algorithm ---
+#
+# alpha_pool     : Safety margin coefficient for `s_a` (attack-cost bound).
+#                  - For volatile pairs, use ~1.0 (neutral).
+#                  - For stable pairs, set <1.0 to be stricter.
+#
+# gamma          : Volatility amplification factor for `s_r` (rejection-cost bound).
+#                  Multiplies the pool’s observed price volatility (σ) to avoid
+#                  underestimating natural slippage in high-volatility conditions.
+#
+# s_max_cap      : Absolute cap on the final chosen slippage `s*`.
+#                  Protects against degenerate cases where the algorithm would
+#                  otherwise allow unreasonably large slippage (trading at any price).
+
+
+pairs:
+  - name: USDC-WETH-UNI-V2
+    chain_id: 1
+    dex: uniswap_v2
+    invariant: cpmm
+    address: "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc"
+    token0:
+      symbol: USDC
+      address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      decimals: 6
+    token1:
+      symbol: WETH
+      address: "0xC02aaA39b223FE8D0A0E5C4F27eAD9083C756Cc2"
+      decimals: 18
+    fee_rate_bps: 30         
+    alpha_pool: 1.0          
+    gamma: 0.5                
+    s_max_cap: 0.20         
+
+  - name: USDC-USDT-UNI-V2
+    chain_id: 1
+    dex: uniswap_v2
+    invariant: cpmm
+    address: "0x3041cbd36888becc7bbcbc0045e3b1f144466f5f"
+    token0:
+      symbol: "USDC"
+      address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      decimals: 6
+    token1:
+      symbol: "USDT"
+      address: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      decimals: 6
+    fee_rate_bps: 30
+    alpha_pool: 1.0
+    gamma: 0.5
+    s_max_cap: 0.20
+
+  - name: USDT-WETH-UNI-V2
+    chain_id: 1
+    dex: uniswap_v2
+    invariant: cpmm
+    address: "0x0d4a11d5EEaaC28EC3F61d100daF4d40471f1852"
+    token0:
+      symbol: "WETH"
+      address: "0xC02aaA39b223FE8D0A0E5C4F27eAD9083C756Cc2"
+      decimals: 18
+    token1:
+      symbol: "USDT"
+      address: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      decimals: 6
+    fee_rate_bps: 30
+    alpha_pool: 1.0
+    gamma: 0.0
+    s_max_cap: 0.20
+
+
+  - name: USDC-WBTC-UNI-V2
+    chain_id: 1
+    dex: uniswap_v2
+    invariant: cpmm
+    address: "0x004375dff511095cc5a197a54140a24efef3a416"
+    token0:
+      symbol: "WBTC"
+      address: "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      decimals: 8
+    token1:
+      symbol: "USDC"
+      address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      decimals: 6
+    fee_rate_bps: 30
+    alpha_pool: 1.0
+    gamma: 0.0
+    s_max_cap: 0.20

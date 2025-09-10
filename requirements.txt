@@ -1,0 +1,25 @@
+# Windows powershell
+# pip install -r requirements.txt
+
+# For Object Relational Mapping (ORM) and easier SQL interaction
+SQLAlchemy
+
+# For connecting to PostgreSQL
+psycopg2-binary
+
+# For data manipulation and reading CSVs
+pandas
+
+# For loading environment variables from .env files
+python-dotenv
+
+# For Ethereum interaction and data decoding
+web3
+
+matplotlib
+
+pyyaml
+
+pytest
+
+tomli
